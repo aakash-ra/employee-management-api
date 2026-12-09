@@ -1,0 +1,30 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.2, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\employee_management\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Admin\employee_management
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 19 items
+
+tests/test_departments.py::test_create_department PASSED                 [  5%]
+tests/test_departments.py::test_create_duplicate_department PASSED       [ 10%]
+tests/test_departments.py::test_delete_empty_department PASSED           [ 15%]
+tests/test_departments.py::test_delete_department_with_employees_is_blocked PASSED [ 21%]
+tests/test_departments.py::test_get_invalid_department_id PASSED         [ 26%]
+tests/test_employees.py::test_database_connection PASSED                 [ 31%]
+tests/test_employees.py::test_create_employee PASSED                     [ 36%]
+tests/test_employees.py::test_get_employee PASSED                        [ 42%]
+tests/test_employees.py::test_update_employee PASSED                     [ 47%]
+tests/test_employees.py::test_delete_employee PASSED                     [ 52%]
+tests/test_employees.py::test_create_employee_duplicate_email PASSED     [ 57%]
+tests/test_employees.py::test_get_invalid_employee_id PASSED             [ 63%]
+tests/test_employees.py::test_create_employee_invalid_department PASSED  [ 68%]
+tests/test_employees.py::test_create_employee_missing_fields PASSED      [ 73%]
+tests/test_employees.py::test_create_employee_negative_salary PASSED     [ 78%]
+tests/test_employees.py::test_filter_employees_by_department PASSED      [ 84%]
+tests/test_employees.py::test_employees_pagination PASSED                [ 89%]
+tests/test_employees.py::test_employee_statistics PASSED                 [ 94%]
+tests/test_employees.py::test_database_error_handling PASSED             [100%]
+
+============================= 19 passed in 2.30s ==============================

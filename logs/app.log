@@ -1,0 +1,142 @@
+2026-12-09 20:18:37,601 | INFO | logger works
+2026-12-09 20:25:00,300 | INFO | GET /docs -> 200
+2026-12-09 20:25:01,316 | INFO | GET /openapi.json -> 200
+2026-12-09 20:25:17,638 | INFO | GET /employees -> 200
+2026-12-09 20:26:58,131 | INFO | GET /docs -> 200
+2026-12-09 20:26:59,115 | INFO | GET /openapi.json -> 200
+2026-12-09 20:27:19,457 | ERROR | Database connection failed: (psycopg.OperationalError) connection failed: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: 5432, hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+- host: 'localhost', port: 5432, hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: FATAL:  password authentication failed for user "postgres"
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-09 20:27:19,460 | INFO | GET /employees -> 503
+2026-12-09 20:28:48,344 | INFO | GET /docs -> 200
+2026-12-09 20:28:49,161 | INFO | GET /openapi.json -> 200
+2026-12-09 20:29:08,224 | INFO | GET /employees -> 200
+2026-12-09 21:01:56,464 | INFO | GET /docs -> 200
+2026-12-09 21:01:57,465 | INFO | GET /openapi.json -> 200
+2026-12-09 21:03:26,881 | INFO | POST /employees -> 201
+2026-12-09 21:04:15,279 | INFO | DELETE /employees/1 -> 204
+2026-12-09 21:05:09,346 | INFO | POST /departments -> 201
+2026-12-09 21:06:48,707 | INFO | DELETE /departments/7 -> 204
+2026-12-09 21:12:08,256 | INFO | GET /docs -> 200
+2026-12-09 21:12:08,756 | INFO | GET /openapi.json -> 200
+2026-12-09 21:12:32,363 | INFO | DELETE /employees/22 -> 204
+2026-12-09 21:13:37,247 | INFO | GET /employees/search -> 200
+2026-12-09 21:14:12,781 | INFO | GET /employees/statistics -> 200
+2026-12-09 21:47:14,217 | INFO | POST /departments -> 201
+2026-12-09 21:47:14,317 | INFO | POST /departments -> 409
+2026-12-09 21:47:14,411 | INFO | DELETE /departments/4 -> 204
+2026-12-09 21:47:14,431 | INFO | GET /departments/4 -> 404
+2026-12-09 21:47:14,513 | INFO | DELETE /departments/1 -> 409
+2026-12-09 21:47:14,591 | INFO | GET /departments/999 -> 404
+2026-12-09 22:33:29,552 | INFO | POST /departments -> 201
+2026-12-09 22:33:29,646 | INFO | POST /departments -> 409
+2026-12-09 22:33:29,748 | INFO | DELETE /departments/4 -> 204
+2026-12-09 22:33:29,771 | INFO | GET /departments/4 -> 404
+2026-12-09 22:33:29,860 | INFO | DELETE /departments/1 -> 409
+2026-12-09 22:33:29,970 | INFO | GET /departments/999 -> 404
+2026-12-09 22:33:30,200 | INFO | POST /employees -> 201
+2026-12-09 22:33:30,302 | INFO | GET /employees/1 -> 200
+2026-12-09 22:33:30,440 | INFO | PUT /employees/1 -> 200
+2026-12-09 22:33:30,530 | INFO | DELETE /employees/1 -> 204
+2026-12-09 22:33:30,560 | INFO | GET /employees/1 -> 404
+2026-12-09 22:33:30,662 | INFO | POST /employees -> 409
+2026-12-09 22:33:30,776 | INFO | GET /employees/999 -> 404
+2026-12-09 22:33:31,026 | INFO | POST /employees -> 400
+2026-12-09 22:36:52,231 | INFO | POST /departments -> 201
+2026-12-09 22:36:52,323 | INFO | POST /departments -> 409
+2026-12-09 22:36:52,416 | INFO | DELETE /departments/4 -> 204
+2026-12-09 22:36:52,437 | INFO | GET /departments/4 -> 404
+2026-12-09 22:36:52,523 | INFO | DELETE /departments/1 -> 409
+2026-12-09 22:36:52,604 | INFO | GET /departments/999 -> 404
+2026-12-09 22:36:52,774 | INFO | POST /employees -> 201
+2026-12-09 22:36:52,858 | INFO | GET /employees/1 -> 200
+2026-12-09 22:36:53,000 | INFO | PUT /employees/1 -> 200
+2026-12-09 22:36:53,120 | INFO | DELETE /employees/1 -> 204
+2026-12-09 22:36:53,388 | INFO | GET /employees/1 -> 404
+2026-12-09 22:36:53,471 | INFO | POST /employees -> 409
+2026-12-09 22:36:53,552 | INFO | GET /employees/999 -> 404
+2026-12-09 22:36:53,637 | INFO | POST /employees -> 400
+2026-12-09 22:36:53,721 | INFO | POST /employees -> 422
+2026-12-09 22:36:53,803 | INFO | POST /employees -> 422
+2026-12-09 22:36:53,897 | INFO | GET /employees -> 200
+2026-12-09 22:36:53,990 | INFO | GET /employees -> 200
+2026-12-09 22:36:54,024 | INFO | GET /employees -> 422
+2026-12-09 22:36:54,134 | INFO | GET /employees/statistics -> 200
+2026-12-09 22:41:08,244 | INFO | POST /departments -> 201
+2026-12-09 22:41:08,335 | INFO | POST /departments -> 409
+2026-12-09 22:41:08,429 | INFO | DELETE /departments/4 -> 204
+2026-12-09 22:41:08,450 | INFO | GET /departments/4 -> 404
+2026-12-09 22:41:08,644 | INFO | DELETE /departments/1 -> 409
+2026-12-09 22:41:08,869 | INFO | GET /departments/999 -> 404
+2026-12-09 22:41:09,168 | INFO | POST /employees -> 201
+2026-12-09 22:41:09,444 | INFO | GET /employees/1 -> 200
+2026-12-09 22:41:09,832 | INFO | PUT /employees/1 -> 200
+2026-12-09 22:41:10,095 | INFO | DELETE /employees/1 -> 204
+2026-12-09 22:41:10,166 | INFO | GET /employees/1 -> 404
+2026-12-09 22:41:10,325 | INFO | POST /employees -> 409
+2026-12-09 22:41:10,494 | INFO | GET /employees/999 -> 404
+2026-12-09 22:41:10,649 | INFO | POST /employees -> 400
+2026-12-09 22:41:10,792 | INFO | POST /employees -> 422
+2026-12-09 22:41:10,881 | INFO | POST /employees -> 422
+2026-12-09 22:41:10,983 | INFO | GET /employees -> 200
+2026-12-09 22:41:11,089 | INFO | GET /employees -> 200
+2026-12-09 22:41:11,111 | INFO | GET /employees -> 422
+2026-12-09 22:41:11,212 | INFO | GET /employees/statistics -> 200
+2026-12-09 22:41:11,307 | ERROR | Database connection failed: (builtins.Exception) database is down
+[SQL: simulated failure]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-09 22:41:11,309 | INFO | POST /employees -> 503
+2026-12-09 22:41:11,333 | INFO | GET /employees -> 200
+2026-12-09 22:43:17,948 | INFO | POST /departments -> 201
+2026-12-09 22:43:18,034 | INFO | POST /departments -> 409
+2026-12-09 22:43:18,135 | INFO | DELETE /departments/4 -> 204
+2026-12-09 22:43:18,156 | INFO | GET /departments/4 -> 404
+2026-12-09 22:43:18,238 | INFO | DELETE /departments/1 -> 409
+2026-12-09 22:43:18,315 | INFO | GET /departments/999 -> 404
+2026-12-09 22:43:18,469 | INFO | POST /employees -> 201
+2026-12-09 22:43:18,551 | INFO | GET /employees/1 -> 200
+2026-12-09 22:43:18,650 | INFO | PUT /employees/1 -> 200
+2026-12-09 22:43:18,747 | INFO | DELETE /employees/1 -> 204
+2026-12-09 22:43:18,768 | INFO | GET /employees/1 -> 404
+2026-12-09 22:43:18,873 | INFO | POST /employees -> 409
+2026-12-09 22:43:18,951 | INFO | GET /employees/999 -> 404
+2026-12-09 22:43:19,030 | INFO | POST /employees -> 400
+2026-12-09 22:43:19,109 | INFO | POST /employees -> 422
+2026-12-09 22:43:19,184 | INFO | POST /employees -> 422
+2026-12-09 22:43:19,267 | INFO | GET /employees -> 200
+2026-12-09 22:43:19,348 | INFO | GET /employees -> 200
+2026-12-09 22:43:19,365 | INFO | GET /employees -> 422
+2026-12-09 22:43:19,462 | INFO | GET /employees/statistics -> 200
+2026-12-09 22:43:19,558 | ERROR | Database connection failed: (builtins.Exception) database is down
+[SQL: simulated failure]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-09 22:43:19,559 | INFO | POST /employees -> 503
+2026-12-09 22:43:19,580 | INFO | GET /employees -> 200
+2026-12-09 23:15:13,476 | INFO | GET /employees/export -> 200
+2026-12-09 23:20:20,858 | INFO | POST /departments -> 201
+2026-12-09 23:20:20,947 | INFO | POST /departments -> 409
+2026-12-09 23:20:21,041 | INFO | DELETE /departments/4 -> 204
+2026-12-09 23:20:21,062 | INFO | GET /departments/4 -> 404
+2026-12-09 23:20:21,153 | INFO | DELETE /departments/1 -> 409
+2026-12-09 23:20:21,244 | INFO | GET /departments/999 -> 404
+2026-12-09 23:20:21,454 | INFO | POST /employees -> 201
+2026-12-09 23:20:21,598 | INFO | GET /employees/1 -> 200
+2026-12-09 23:20:21,719 | INFO | PUT /employees/1 -> 200
+2026-12-09 23:20:21,863 | INFO | DELETE /employees/1 -> 204
+2026-12-09 23:20:21,895 | INFO | GET /employees/1 -> 404
+2026-12-09 23:20:22,036 | INFO | POST /employees -> 409
+2026-12-09 23:20:22,128 | INFO | GET /employees/999 -> 404
+2026-12-09 23:20:22,214 | INFO | POST /employees -> 400
+2026-12-09 23:20:22,300 | INFO | POST /employees -> 422
+2026-12-09 23:20:22,387 | INFO | POST /employees -> 422
+2026-12-09 23:20:22,479 | INFO | GET /employees -> 200
+2026-12-09 23:20:22,571 | INFO | GET /employees -> 200
+2026-12-09 23:20:22,589 | INFO | GET /employees -> 422
+2026-12-09 23:20:22,681 | INFO | GET /employees/statistics -> 200
+2026-12-09 23:20:22,768 | ERROR | Database connection failed: (builtins.Exception) database is down
+[SQL: simulated failure]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-12-09 23:20:22,770 | INFO | POST /employees -> 503
+2026-12-09 23:20:22,791 | INFO | GET /employees -> 200
