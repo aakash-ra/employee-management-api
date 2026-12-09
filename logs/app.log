@@ -140,3 +140,9 @@ Multiple connection attempts failed. All failures were:
 (Background on this error at: https://sqlalche.me/e/21/e3q8)
 2026-12-09 23:20:22,770 | INFO | POST /employees -> 503
 2026-12-09 23:20:22,791 | INFO | GET /employees -> 200
+2026-12-10 00:13:40,007 | INFO | GET /openapi.json -> 200
+2026-12-10 00:18:30,555 | INFO | GET /openapi.json -> 200
+2026-12-10 00:19:35,592 | INFO | GET /openapi.json -> 200
+2026-12-10 00:31:03,188 | INFO | GET /employees -> 200
+2026-12-10 00:42:06,400 | INFO | GET /docs -> 200
+2026-12-10 00:42:07,029 | INFO | GET /openapi.json -> 200
