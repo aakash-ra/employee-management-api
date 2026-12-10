@@ -1,8 +1,7 @@
 from datetime import datetime
+from decimal import Decimal
 from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi.responses import FileResponse
-from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi.responses import StreamingResponse
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from app.database import get_db
@@ -15,7 +14,7 @@ from app.schemas.employee import (
     EmployeeUpdate,
 )
 from app.utils.db_helpers import commit_or_rollback
-from app.services.employee_service import write_employees_csv
+from app.services.employee_service import stream_employees_csv
 
 
 
@@ -63,8 +62,8 @@ def employee_statistics(db: Session = Depends(get_db)):
     
 @router.get("/salary", response_model=list[EmployeeResponse])
 def employees_by_salary(
-    min_salary: float = Query(0, ge=0, alias="min"),
-    max_salary: float | None = Query(None, gt=0, alias="max"),
+    min_salary: Decimal = Query(0, ge=0, alias="min"),
+    max_salary: Decimal | None = Query(None, gt=0, alias="max"),
     db: Session = Depends(get_db),
 ):
     if max_salary is not None and min_salary > max_salary:
@@ -76,11 +75,9 @@ def employees_by_salary(
     return db.scalars(query.order_by(Employee.salary, Employee.employee_id)).all()
 
 @router.get("/export")
-def export_employees(db: Session = Depends(get_db)):
-    employees = db.scalars(select(Employee).order_by(Employee.employee_id)).all()
-
-    file_path = write_employees_csv(employees)
-    return FileResponse(file_path, media_type="text/csv", filename=file_path.name)
+def export_employees():
+    headers = {"Content-Disposition": 'attachment; filename="employees.csv"'}
+    return StreamingResponse(stream_employees_csv(), media_type="text/csv", headers=headers)
 
 
 @router.get("/{employee_id}", response_model=EmployeeResponse)

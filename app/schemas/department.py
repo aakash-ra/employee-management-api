@@ -1,4 +1,5 @@
 from datetime import datetime
+from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field
 
 class DepartmentBase(BaseModel):
@@ -28,4 +29,14 @@ class DepartmentStatistics(BaseModel):
     department_id: int
     department_name: str
     employee_count: int
-    average_salary: float | None = None
+    average_salary: Decimal | None = None
+
+
+class DepartmentSalarySummary(BaseModel):
+    department_id: int
+    department_name: str
+    employee_count: int
+    total_salary: Decimal | None = None
+    average_salary: Decimal | None = None
+    min_salary: Decimal | None = None
+    max_salary: Decimal | None = None

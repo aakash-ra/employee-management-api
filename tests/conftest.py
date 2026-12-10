@@ -1,5 +1,10 @@
 import os
-os.environ["DB_NAME"] = "test_employee_management"
+from dotenv import load_dotenv
+
+load_dotenv()
+os.environ["DB_NAME"] = os.environ["TEST_DB_NAME"]
+os.environ["DB_USER"] = os.environ["TEST_DB_USER"]
+os.environ["DB_PASSWORD"] = os.environ["TEST_DB_PASSWORD"]
 
 from datetime import date
 import pytest
@@ -9,11 +14,21 @@ from app.database import Base, SessionLocal, engine
 from app.main import app
 from app.models import Department, Employee
 
-assert engine.url.database == "test_employee_management", "Tests must run on the test database only"
+def check_test_database():
+    with engine.connect() as connection:
+        db_name = connection.execute(text("SELECT current_database()")).scalar()
+        is_superuser = connection.execute(
+            text("SELECT rolsuper FROM pg_roles WHERE rolname = current_user")
+        ).scalar()
 
+    if not db_name.startswith("test_"):
+        raise RuntimeError(f"Refusing to run: '{db_name}' is not a test database")
+    if is_superuser:
+        raise RuntimeError("Refusing to run: the test user must not be a superuser")
 
 @pytest.fixture(scope="session", autouse=True)
 def create_tables():
+    check_test_database()
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
     yield
@@ -21,6 +36,7 @@ def create_tables():
 
 @pytest.fixture(autouse=True)
 def seed_data():
+    check_test_database()
     with engine.begin() as connection:
         connection.execute(text("TRUNCATE employees, departments RESTART IDENTITY CASCADE"))
 

@@ -3,14 +3,16 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models import Department, Employee
+from app.utils.db_helpers import commit_or_rollback
 from app.schemas.department import (
     DepartmentCreate,
     DepartmentResponse,
     DepartmentStatistics,
     DepartmentUpdate,
+    DepartmentSalarySummary
 )
 from app.schemas.employee import EmployeeResponse
-from app.utils.db_helpers import commit_or_rollback
+
 
 
 
@@ -120,3 +122,31 @@ def list_department_employees(department_id: int, db: Session = Depends(get_db))
         raise HTTPException(status_code=404, detail=f"Department with id {department_id} not found")
     query = select(Employee).where(Employee.department_id == department_id).order_by(Employee.employee_id)
     return db.scalars(query).all()
+
+
+
+@router.get("/{department_id}/salary-summary", response_model=DepartmentSalarySummary)
+def department_salary_summary(department_id: int, db: Session = Depends(get_db)):
+    department = db.get(Department, department_id)
+    if department is None:
+        raise HTTPException(status_code=404, detail="Department not found")
+
+    summary = db.execute(
+        select(
+            func.count(Employee.employee_id).label("employee_count"),
+            func.sum(Employee.salary).label("total_salary"),
+            func.round(func.avg(Employee.salary), 2).label("average_salary"),
+            func.min(Employee.salary).label("min_salary"),
+            func.max(Employee.salary).label("max_salary"),
+        ).where(Employee.department_id == department_id)
+    ).one()
+
+    return DepartmentSalarySummary(
+        department_id=department.department_id,
+        department_name=department.department_name,
+        employee_count=summary.employee_count,
+        total_salary=summary.total_salary,
+        average_salary=summary.average_salary,
+        min_salary=summary.min_salary,
+        max_salary=summary.max_salary,
+    )

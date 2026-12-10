@@ -343,6 +343,25 @@
           }
         },
         {
+          "name": "Department Salary Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/departments/1/salary-summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "1",
+                "salary-summary"
+              ]
+            },
+            "description": "Employee count, total, average, minimum and maximum salary of one department."
+          }
+        },
+        {
           "name": "Create Department",
           "request": {
             "method": "POST",

@@ -11,7 +11,7 @@ DATABASE_URL = URL.create(
     port=int(config.DB_PORT),
     database=config.DB_NAME,
 )
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True, hide_parameters=True)
 
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 
@@ -22,5 +22,8 @@ def get_db():
     db = SessionLocal()
     try:
         yield db
+    except Exception:
+        db.rollback()
+        raise
     finally:
         db.close()

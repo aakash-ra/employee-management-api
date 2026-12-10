@@ -22,7 +22,7 @@ async def log_requests(request: Request, call_next):
 
 @app.exception_handler(OperationalError)
 async def database_connection_error(request: Request, exc: OperationalError):
-    logger.error("Database connection failed: %s", exc)
+    logger.error("Database connection failed: %s", type(exc).__name__)
     return JSONResponse(
         status_code=503,
         content={"detail": "Database connection failed. Please try again later."},
@@ -31,8 +31,13 @@ async def database_connection_error(request: Request, exc: OperationalError):
 
 @app.exception_handler(SQLAlchemyError)
 async def database_error(request: Request, exc: SQLAlchemyError):
-    logger.error("Unexpected database error: %s", exc)
+    logger.error("Unexpected database error: %s", type(exc).__name__)
     return JSONResponse(status_code=500, content={"detail": "Unexpected database error"})
+
+@app.exception_handler(Exception)
+async def unexpected_error_handler(request: Request, exc: Exception):
+    logger.error("Unexpected error: %s", type(exc).__name__)
+    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
 
 
 @app.get("/", tags=["Health"])

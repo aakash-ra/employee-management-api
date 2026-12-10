@@ -42,15 +42,34 @@ Swagger documentation: http://127.0.0.1:8002/docs
 
 ## Run the tests
 
-1. In pgAdmin create an empty database named `test_employee_management` (same server and user).
-2. Install the test packages and run pytest:
+Tests use their own database and their own restricted PostgreSQL user, so the real data is never touched.
+
+1. In pgAdmin create an empty database named `test_employee_management`.
+2. Create the test user and give it that database only (run once, as the `postgres` user):
+
+```sql
+CREATE ROLE test_user LOGIN PASSWORD 'your_test_password';
+ALTER DATABASE test_employee_management OWNER TO test_user;
+REVOKE CONNECT ON DATABASE employee_management FROM PUBLIC;
+```
+
+3. Add the test settings to your `.env` file (see `.env.example`):
+
+```
+TEST_DB_NAME=test_employee_management
+TEST_DB_USER=test_user
+TEST_DB_PASSWORD=your_test_password
+```
+
+4. Install the test packages and run pytest:
 
 ```
 pip install -r requirements-dev.txt
 pytest -v
 ```
 
-Tests run on the separate test database only. The tables are created automatically and reset with the same sample data before every test, so the main database is never touched.
+Safety checks: before it drops or truncates any table, `tests/conftest.py` asks PostgreSQL which database and user it is connected to. It stops with an error if the database name does not start with `test_` or if the user is a superuser. The tables are created automatically and reset with the same sample data before every test.
+
 
 ## API endpoints
 
@@ -66,7 +85,8 @@ Tests run on the separate test database only. The tables are created automatical
 | GET | /employees/search?name= | Search by name |
 | GET | /employees/salary?min=&max= | Employees within a salary range |
 | GET | /employees/statistics | Total, average, min and max salary |
-| GET | /employees/export | Download employees as CSV (also saved in `exports/`) |
+| GET | /employees/export | Download employees as a CSV file (streamed in small batches, so large tables do not fill the memory) |
+
 
 ### Departments
 | Method | Endpoint | Description |
@@ -77,6 +97,7 @@ Tests run on the separate test database only. The tables are created automatical
 | PUT | /departments/{department_id} | Update department |
 | DELETE | /departments/{department_id} | Delete department (blocked if it has employees) |
 | GET | /departments/{department_id}/employees | Employees of a department |
+| GET | /departments/{department_id}/salary-summary | Employee count, total, average, minimum and maximum salary of one department (calculated in PostgreSQL) |
 | GET | /departments/statistics | Employee count and average salary per department |
 
 Statistics are calculated inside PostgreSQL (COUNT, AVG, MIN, MAX).
@@ -84,9 +105,15 @@ Statistics are calculated inside PostgreSQL (COUNT, AVG, MIN, MAX).
 ## Status codes
 200 OK, 201 Created, 204 Deleted, 400 Bad request (for example unknown department), 404 Not found, 409 Conflict (duplicate email or department name, department still has employees), 422 Validation error, 500 Database error, 503 Database connection failed.
 
+## Notes
+- Salary is stored as `NUMERIC(12,2)` and handled as `Decimal`. In JSON it appears as text, for example `"65000.00"`, so no precision is lost.
+- `department_id` is mandatory for every employee (NOT NULL in the database, required in the model and in the schema).
+- In PATCH, fields can be left out, but sending an explicit `null` for a field returns 422.
+
+
 ## Logs and exports
-- `logs/app.log` records every request. `logs/error.log` records errors such as database failures.
-- `exports/` holds the CSV files created by `/employees/export`.
+- `logs/app.log` records every request. `logs/error.log` records errors such as database failures. Logs contain only the type of error, never row values or passwords.
+- `exports/` holds a sample CSV file downloaded from `/employees/export`.
 
 ## Project structure
 
@@ -118,3 +145,6 @@ employee_management/
 ├── requirements-dev.txt
 └── README.md
 ```
+
+## Documentation files
+The `docs/` folder contains the Postman collection, the ER diagram and the API testing screenshots.

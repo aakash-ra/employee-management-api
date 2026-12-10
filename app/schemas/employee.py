@@ -1,5 +1,6 @@
 from datetime import date, datetime
-from pydantic import BaseModel, ConfigDict, Field
+from decimal import Decimal
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
 
@@ -10,7 +11,7 @@ class EmployeeBase(BaseModel):
     email: str = Field(..., max_length=150, pattern=EMAIL_PATTERN)
     department_id: int = Field(..., gt=0)
     designation: str = Field(..., min_length=2, max_length=100)
-    salary: float = Field(..., gt=0, le=9999999999)
+    salary: Decimal = Field(..., gt=0, max_digits=12, decimal_places = 2)
     joining_date: date
 
 
@@ -27,9 +28,15 @@ class EmployeePatch(BaseModel):
     email: str | None = Field(None, max_length=150, pattern=EMAIL_PATTERN)
     department_id: int | None = Field(None, gt=0)
     designation: str | None = Field(None, min_length=2, max_length=100)
-    salary: float | None = Field(None, gt=0, le=9999999999)
+    salary: Decimal | None = Field(None, gt=0, max_digits=12, decimal_places=2)
     joining_date: date | None = None
 
+    @model_validator(mode="after")
+    def reject_NULL_values(self):
+        for name in self.model_fields_set:
+            if getattr(self, name) is  None:
+                raise ValueError(f"{name} cannot be a null value")
+        return self
 
 class EmployeeResponse(EmployeeBase):
     model_config = ConfigDict(from_attributes=True)
@@ -41,6 +48,6 @@ class EmployeeResponse(EmployeeBase):
 
 class EmployeeStatistics(BaseModel):
     total_employees: int
-    average_salary: float | None = None
-    min_salary: float | None = None
-    max_salary: float | None = None
+    average_salary: Decimal | None = None
+    min_salary: Decimal | None = None
+    max_salary: Decimal | None = None
